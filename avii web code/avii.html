@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<title>Love Letter</title>
+
+<style>
+
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    background: linear-gradient(135deg,#363636,#fad0c4);
+    font-family: Arial;
+    overflow:hidden;
+}
+
+/* Cat image */
+.cat{
+    width:200px;
+    margin-bottom:20px;
+    animation: bounce 2s infinite;
+}
+
+/* small bounce animation for the cat */
+@keyframes bounce{
+    0%,100%{transform:translateY(0);}
+    50%{transform:translateY(-10px);}
+}
+
+/* Button */
+button{
+    padding:15px 30px;
+    font-size:18px;
+    border:none;
+    border-radius:30px;
+    background:#2b2b2b;
+    color:white;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    transform:scale(1.1);
+}
+
+/* Letter */
+.letter{
+    display:none;
+    background:white;
+    padding:35px;
+    width:340px;
+    margin-top:20px;
+    border-radius:15px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.2);
+    text-align:center;
+    animation: open 1s ease;
+}
+
+@keyframes open{
+    from{transform:scale(0);}
+    to{transform:scale(1);}
+}
+
+h1{
+    color:#5a5a5a;
+}
+
+/* Floating hearts */
+.heart{
+    position:absolute;
+    color:rgb(255,255,255);
+    font-size:20px;
+    animation: float 6s linear infinite;
+}
+
+@keyframes float{
+    from{
+        transform:translateY(100vh);
+    }
+    to{
+        transform:translateY(-10vh);
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<img src="dd554d3ca7a4083781960a6ce86951f2.jpg" class="cat">
+
+<button onclick="openLetter()">Dawg open this</button>
+
+<!-- Audio element -->
+<audio id="music">
+    <source src="I wann be yours.mp3" type="audio/mpeg">
+</audio>
+
+<div class="letter" id="letter">
+    <h1>Avii 🎸</h1>
+    <p>
+       baii I just want you to know that I still feel the 
+       same feeling I felt on you since the day we met. 
+       like last year:>
+        <br><br>
+    can you be mine so we can jam forever:)
+        <br><br>
+    </p>
+</div>
+
+<script>
+
+function openLetter(){
+    // Show the letter
+    document.getElementById("letter").style.display="block";
+
+    // Play the music
+    document.getElementById("music").play();
+
+    // Create floating hearts
+    for(let i=0;i<30;i++){
+        let heart=document.createElement("div");
+        heart.className="heart";
+        heart.innerHTML="❤";
+        heart.style.left=Math.random()*100+"vw";
+        heart.style.animationDuration=(Math.random()*3+3)+"s";
+        document.body.appendChild(heart);
+    }
+}
+
+</script>
+
+</body>
+</html>

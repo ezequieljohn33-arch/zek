@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Love Letter</title>
+<style>
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    background: linear-gradient(135deg,#ffdde1,#ee9ca7); /* softer romantic colors */
+    font-family: Arial, sans-serif;
+    overflow:hidden;
+}
+
+/* Cat image repositioned */
+.cat{
+    width:150px;
+    position:absolute;
+    top:20px;
+    right:20px;
+    animation: floatCat 4s infinite alternate;
+}
+
+@keyframes floatCat{
+    0%{transform:translateY(0);}
+    50%{transform:translateY(-15px);}
+    100%{transform:translateY(0);}
+}
+
+/* Buttons */
+button{
+    padding:12px 25px;
+    font-size:16px;
+    border:none;
+    border-radius:30px;
+    background:#ff6f91;
+    color:white;
+    cursor:pointer;
+    transition:0.3s;
+    margin-top:10px;
+}
+
+button:hover{
+    transform:scale(1.1);
+}
+
+/* Letter style */
+.letter{
+    display:none;
+    background:white;
+    padding:30px;
+    width:350px;
+    margin-top:20px;
+    border-radius:20px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.2);
+    text-align:center;
+    animation: open 1s ease;
+    font-size:16px;
+    line-height:1.5;
+    color:#4d4d4d;
+}
+
+@keyframes open{
+    from{transform:scale(0);}
+    to{transform:scale(1);}
+}
+
+/* Floating hearts */
+.heart{
+    position:absolute;
+    color:rgb(255,182,193);
+    font-size:20px;
+    animation: float 6s linear infinite;
+}
+
+@keyframes float{
+    from{transform:translateY(100vh);}
+    to{transform:translateY(-10vh);}
+}
+
+/* Slide fade */
+.fadeOut{
+    animation: fadeOut 1s forwards;
+}
+
+@keyframes fadeOut{
+    to{opacity:0; transform:scale(0.8);}
+}
+</style>
+</head>
+
+<body>
+
+<!-- Cat image -->
+<img src="dd554d3ca7a4083781960a6ce86951f2.jpg" class="cat">
+
+<!-- Buttons -->
+<button id="button1" onclick="openLetter1()">Open My Letter ❤️</button>
+<button id="button2" onclick="openLetter2()" style="display:none;">Next Slide 🌟</button>
+
+<!-- Audio elements -->
+<audio id="music1">
+    <source src="I wann be yours.mp3" type="audio/mpeg">
+</audio>
+
+<audio id="music2">
+    <source src="Sparks.mp3" type="audio/mpeg">
+</audio>
+
+<!-- Letters -->
+<div class="letter" id="letter1">
+    <h1>Avii 🎸</h1>
+    <p>
+        Baii, I just want you to know that I still feel the 
+        same feeling I felt for you since the day we met.  
+        Like last year :>
+        <br><br>
+        Can I court you so we can jam forever? :)
+    </p>
+</div>
+
+<div class="letter" id="letter2">
+    <h1>Forever Jam 🌙</h1>
+    <p>
+        You light up my days and make my nights peaceful.  
+        I hope we keep creating memories together,  
+        laughing, singing, and just being us.  
+        <br><br>
+        Here's to more songs, more smiles, and more us. ❤️
+    </p>
+</div>
+
+<script>
+function createHearts(){
+    for(let i=0;i<30;i++){
+        let heart=document.createElement("div");
+        heart.className="heart";
+        heart.innerHTML="❤";
+        heart.style.left=Math.random()*100+"vw";
+        heart.style.animationDuration=(Math.random()*3+3)+"s";
+        document.body.appendChild(heart);
+    }
+}
+
+function openLetter1(){
+    // show first letter
+    document.getElementById("letter1").style.display="block";
+    document.getElementById("button1").style.display="none";
+    document.getElementById("button2").style.display="inline-block";
+
+    // play first audio
+    document.getElementById("music1").play();
+
+    // hearts
+    createHearts();
+}
+
+function openLetter2(){
+    // fade out first letter
+    document.getElementById("letter1").classList.add("fadeOut");
+
+    // wait 1s then show second letter
+    setTimeout(()=>{
+        document.getElementById("letter1").style.display="none";
+        document.getElementById("letter2").style.display="block";
+
+        // stop first audio
+        document.getElementById("music1").pause();
+        document.getElementById("music1").currentTime=0;
+
+        // play second audio
+        document.getElementById("music2").play();
+
+        // optional: create more hearts
+        createHearts();
+    }, 1000);
+}
+</script>
+
+</body>
+</html>
